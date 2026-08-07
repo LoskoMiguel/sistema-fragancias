@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - VanderBilt</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span>VanderBilt</span>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-item active" data-section="overview">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                <span>Vista General</span>
+            </a>
+            
+            <a href="#orders" class="nav-item" data-section="orders">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Pedidos</span>
+            </a>
+
+            <a href="#products" class="nav-item" data-section="products">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+                <span>Productos</span>
+            </a>
+
+            <a href="#inventory" class="nav-item" data-section="inventory">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span>Inventario</span>
+            </a>
+
+            <a href="#customers" class="nav-item" data-section="customers">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>Clientes</span>
+            </a>
+            <!-- Add new Ofertas (Offers) navigation item before Personal -->
+                        <a href="#offers" class="nav-item" data-section="offers">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span>Ofertas</span>
+            </a>
+
+            <a href="#discount-codes" class="nav-item admin-only" data-section="discount-codes">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 12V8H6a2 2 0 0 1-2-2V4m0 16v-2a2 2 0 0 1 2-2h14v-4"></path>
+                    <circle cx="16" cy="6" r="2"></circle>
+                    <circle cx="8" cy="18" r="2"></circle>
+                    <line x1="3" y1="3" x2="21" y2="21"></line>
+                </svg>
+                <span>Códigos de Descuento</span>
+            </a>
+
+            <a href="#staff" class="nav-item admin-only" data-section="staff">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="8.5" cy="7" r="4"></circle>
+                    <line x1="20" y1="8" x2="20" y2="14"></line>
+                    <line x1="23" y1="11" x2="17" y2="11"></line>
+                </svg>
+                <span>Personal</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="user-details">
+                    <p class="user-name" id="dashboardUserName">Usuario</p>
+                    <p class="user-role" id="dashboardUserRole">user</p>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="header-title">
+                <h1 id="sectionTitle">Vista General</h1>
+                <p id="sectionSubtitle">Resumen de tu tienda</p>
+            </div>
+
+            <div class="header-actions">
+                <button class="icon-btn" id="notificationsBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="badge">3</span>
+                </button>
+                <a href="index.html" class="icon-btn" title="Volver a la tienda">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </a>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="content-wrapper">
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #2d5016, #3d6b1f);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Ventas Totales</p>
+                            <h3 class="stat-value" id="totalSales">$0</h3>
+                            <span class="stat-change positive" id="statSalesChange">+12.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #d4af37, #f4d03f);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M6 2L3 6v14a2 2 0 0 0 1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <path d="M16 10a4 4 0 0 1-8 0"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Pedidos</p>
+                            <h3 class="stat-value" id="totalOrders">0</h3>
+                            <span class="stat-change positive" id="statOrdersChange">+8.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #1a1a1a, #333333);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Clientes</p>
+                            <h3 class="stat-value" id="totalCustomers">0</h3>
+                            <span class="stat-change positive" id="statCustomersChange">+15.3%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <p class="stat-label">Productos</p>
+                            <h3 class="stat-value" id="totalProducts">0</h3>
+                            <span class="stat-change neutral">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Pedidos Recientes</h3>
+                            <button class="btn-link">Ver todos</button>
+                        </div>
+                        <div class="card-body">
+                            <div id="recentOrdersList"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Productos Más Vendidos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="topProductsList"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Productos Más Vistos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="mostViewedList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Gestión de Pedidos</h2>
+                        <p>Administra y procesa los pedidos de tus clientes</p>
+                    </div>
+                    <button class="btn btn-primary admin-only" id="addOrderBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Nuevo Pedido
+                    </button>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group">
+                        <button class="filter-chip active" data-status="all">Todos</button>
+                        <button class="filter-chip" data-status="procesando">Procesando</button>
+                        <button class="filter-chip" data-status="completado">Completado</button>
+                        <button class="filter-chip" data-status="inactivo">Inactivo</button>
+                    </div>
+                    <input type="search" class="search-input" placeholder="Buscar pedidos..." id="orderSearch">
+                </div>
+
+                <div class="orders-table-container">
+                    <table class="data-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Productos</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Fecha</th>
+                                <th class="admin-only">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Productos</h2>
+                        <p>Analítica de productos y rendimiento</p>
+                    </div>
+                </div>
+
+                <div class="products-analytics-grid">
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Top 5 Más Vendidos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="topSellingProducts"></div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <div class="card-header">
+                            <h3>Top 5 Más Vistos</h3>
+                        </div>
+                        <div class="card-body">
+                            <div id="topViewedProducts"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory Management Section -->
+            <section id="inventory-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Gestión de Inventario</h2>
+                        <p>Administra el catálogo de productos disponibles</p>
+                    </div>
+                    <button class="btn btn-primary" id="addProductBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Nuevo Producto
+                    </button>
+                </div>
+
+                <div class="filters-bar inventory-filters">
+                    <div class="filter-group filter-group--search">
+                        <input type="search" class="search-input" placeholder="Buscar productos por nombre, descripción o familia..." id="productSearch">
+                    </div>
+                    <div class="filter-group">
+                        <select id="productCategoryFilter" class="sort-select">
+                            <option value="">Todas las categorías</option>
+                            <option value="men">Hombre</option>
+                            <option value="women">Mujer</option>
+                            <option value="unisex">Unisex</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="orders-table-container">
+                    <table class="data-table" id="inventoryTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Imagen</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Familias</th>
+                                <th>Precio</th>
+                                <th>Actualizado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Productos -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Clientes</h2>
+                        <p>Información de clientes registrados</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-body">
+                        <div class="customers-stats">
+                            <div class="customer-stat">
+                                <h4 id="activeCustomers">0</h4>
+                                <p>Clientes Activos</p>
+                            </div>
+                            <div class="customer-stat">
+                                <h4 id="newCustomersMonth">0</h4>
+                                <p>Nuevos Este Mes</p>
+                            </div>
+                            <div class="customer-stat">
+                                <h4 id="returningCustomers">0</h4>
+                                <p>Clientes Recurrentes</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Lista de Clientes</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="customersList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Offers Section -->
+            <section id="offers-section" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Promociones y Ofertas</h2>
+                        <p>Crea, edita y controla las promociones activas en la tienda</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" type="button" onclick="startCreatePromotion()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Nueva promoción
+                        </button>
+                        <span class="promotion-backend-hint" id="promotionBackendHint"></span>
+                    </div>
+                </div>
+
+                <div class="promotions-layout">
+                    <div class="promotions-column">
+                        <div class="dashboard-card promotions-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3>Promociones activas</h3>
+                                    <p class="card-subtitle">Estado de descuentos y su rendimiento</p>
+                                    <div class="filter-group filter-group--small" id="promotionFilters" style="margin-top: 1rem;">
+                                        <button class="filter-chip active" data-status="all">Todas</button>
+                                        <button class="filter-chip" data-status="active">Activas</button>
+                                        <button class="filter-chip" data-status="scheduled">Programadas</button>
+                                        <button class="filter-chip" data-status="expired">Expiradas</button>
+                                    </div>
+                                </div>
+                                <div id="promotionSummary" class="promotion-summary">
+                                    <span class="summary-pill">
+                                        <strong id="promotionActiveCount">0</strong>
+                                        <span>Activas</span>
+                                    </span>
+                                    <span class="summary-pill summary-pill--muted">
+                                        <strong id="promotionExpiredCount">0</strong>
+                                        <span>Expiradas</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div id="promotionsList" class="promotions-list" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="promotions-column promotions-column--form">
+                        <div class="dashboard-card sticky-card">
+                            <div class="card-header">
+                                <div>
+                                    <h3 id="promotionFormTitle">Crear promoción</h3>
+                                    <p class="card-subtitle" id="promotionFormSubtitle">Selecciona un producto y define el tipo de descuento</p>
+                                </div>
+                                <button type="button" class="btn-link" id="promotionResetBtn">Limpiar</button>
+                            </div>
+                            <div class="card-body">
+                                <form id="promotionForm" data-mode="create">
+                                    <input type="hidden" id="promotionProductId">
+                                    <div class="form-grid">
+                                        <div class="form-group">
+                                            <label for="promotionProductSelect">Producto</label>
+                                            <select id="promotionProductSelect" required>
+                                                <option value="">Selecciona un producto</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="promotionOriginalPrice">Precio original</label>
+                                            <div class="input-with-currency">
+                                                <span class="currency-symbol">$</span>
+                                                <input type="text" id="promotionOriginalPrice" readonly placeholder="Selecciona un producto">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label>Tipo de descuento</label>
+                                            <div class="discount-type-group" role="radiogroup">
+                                                <label class="discount-type-option">
+                                                    <input type="radio" name="promotionDiscountType" value="price" checked>
+                                                    <span>Precio final</span>
+                                                </label>
+                                                <label class="discount-type-option">
+                                                    <input type="radio" name="promotionDiscountType" value="percentage">
+                                                    <span>Porcentaje</span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" data-discount-field="price">
+                                            <label for="promotionFinalPrice">Precio en oferta</label>
+                                            <div class="input-with-currency">
+                                                <span class="currency-symbol">$</span>
+                                                <input type="number" id="promotionFinalPrice" min="0" step="1" placeholder="Ej: 89900">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" data-discount-field="percentage" style="display: none;">
+                                            <label for="promotionPercent">Porcentaje de descuento</label>
+                                            <div class="input-with-addon">
+                                                <input type="number" id="promotionPercent" min="1" max="99" step="1" placeholder="Ej: 25">
+                                                <span class="input-addon">%</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-row">
+                                            <div class="form-group">
+                                                <label for="promotionStartsAt">Fecha de inicio</label>
+                                                <input type="datetime-local" id="promotionStartsAt">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="promotionExpiresAt">Fecha de fin</label>
+                                                <input type="datetime-local" id="promotionExpiresAt">
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group promotion-preview" id="promotionPreview">
+                                            <div class="promotion-preview-header">
+                                                <span class="promotion-preview-badge" id="promotionPreviewBadge">En Oferta</span>
+                                                <span class="promotion-preview-label" id="promotionPreviewPercent">-0%</span>
+                                            </div>
+                                            <div class="promotion-preview-prices">
+                                                <div>
+                                                    <span class="preview-label">Precio actual</span>
+                                                    <strong id="promotionPreviewPrice">$0</strong>
+                                                </div>
+                                                <div>
+                                                    <span class="preview-label">Precio original</span>
+                                                    <span id="promotionPreviewOriginal" class="preview-original">$0</span>
+                                                </div>
+                                                <div>
+                                                    <span class="preview-label">Ahorro</span>
+                                                    <span id="promotionPreviewSavings">$0</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="submit" class="btn btn-primary btn-block" id="promotionSubmitBtn">Guardar promoción</button>
+                                        <button type="button" class="btn btn-secondary btn-block" id="promotionCancelEditBtn" style="display: none;">Cancelar edición</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Discount Codes Section -->
+            <section id="discount-codes-section" class="content-section admin-only">
+                <div class="section-header">
+                    <div>
+                        <h2>Códigos de Descuento</h2>
+                        <p>Gestiona los códigos de descuento para tus clientes</p>
+                    </div>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" id="createDiscountCodeBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Crear Código
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters-bar">
+                    <div class="filter-group" id="discountCodeFilters">
+                        <button class="filter-chip active" data-status="all">Todos</button>
+                        <button class="filter-chip" data-status="active">Activos</button>
+                        <button class="filter-chip" data-status="inactive">Inactivos</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="discount-codes-table-container">
+                        <table class="data-table" id="discountCodesTable">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Descuento (%)</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamic content -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Staff Section (Admin Only) -->
+            <section id="staff-section" class="content-section admin-only">
+                <div class="section-header">
+                    /* Lines 553-564 omitted */
+                </div>
+
+                <div class="staff-grid" id="staffGrid">
+                    /* Lines 567-568 omitted */
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Add Staff Modal -->
+    <div class="modal" id="addStaffModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Añadir Personal</h2>
+                <button class="close-btn" id="closeStaffModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addStaffForm">
+                    <div class="form-group">
+                        <label for="staffName">Nombre Completo</label>
+                        <input type="text" id="staffName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffEmail">Email</label>
+                        <input type="email" id="staffEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffPassword">Contraseña</label>
+                        <input type="password" id="staffPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="staffRole">Rol</label>
+                        <select id="staffRole" required>
+                            <option value="supervisor">Supervisor</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Añadir Personal</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Order Modal -->
+    <div class="modal" id="addOrderModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Nuevo Pedido</h2>
+                <button class="close-btn" id="closeOrderModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addOrderForm">
+                    <div class="form-group">
+                        <label for="orderCustomer">Cliente</label>
+                        <input type="text" id="orderCustomer" placeholder="Nombre del cliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderEmail">Email del Cliente</label>
+                        <input type="email" id="orderEmail" placeholder="cliente@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderProducts">Productos (separados por coma)</label>
+                        <input type="text" id="orderProducts" placeholder="Producto 1, Producto 2" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderTotal">Total</label>
+                        <input type="number" id="orderTotal" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderDelivery">Tiempo de Entrega (días)</label>
+                        <input type="number" id="orderDelivery" placeholder="3-5" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Crear Pedido</button>
+                </form>
+            </div>
+        </div>
+
+            <!-- Edit Staff Modal -->
+            <div class="modal" id="editStaffModal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Editar Personal</h2>
+                        <button class="close-btn" id="closeEditStaffModal">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editStaffForm">
+                            <div class="form-group">
+                                <label for="editStaffName">Nombre Completo</label>
+                                <input type="text" id="editStaffName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editStaffEmail">Email</label>
+                                <input type="email" id="editStaffEmail" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="editStaffPassword">Contraseña (dejar en blanco para no cambiar)</label>
+                                <input type="password" id="editStaffPassword" placeholder="Opcional">
+                            </div>
+                            <div class="form-group">
+                                <label for="editStaffRole">Rol</label>
+                                <select id="editStaffRole" required>
+                                    <option value="supervisor">Supervisor</option>
+                                    <option value="admin">Administrador</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Guardar cambios</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <!-- Product Modals -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Nuevo Producto</h2>
+                <button class="close-btn" id="closeAddProductModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm" enctype="multipart/form-data">
+                    <div class="inventory-form-grid">
+                        <div class="inventory-form-fields">
+                            <!-- Product Name Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Información Básica</h3>
+                                <div class="form-group">
+                                    <label for="productName">Nombre del Producto</label>
+                                    <input type="text" id="productName" name="name" placeholder="Ej. Essence Floral" required>
+                                </div>
+                            </div>
+
+                            <!-- Description Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Descripción</h3>
+                                <div class="form-group">
+                                    <textarea id="productDescription" name="description" rows="4" placeholder="Describe las notas y sensaciones principales del producto" required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Pricing & Category Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Detalles</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="productPrice">Precio</label>
+                                        <div class="input-with-currency">
+                                            <span class="currency-symbol">$</span>
+                                            <input type="number" id="productPrice" name="price" min="0" step="0.01" placeholder="0.00" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="productGenero">Categoría</label>
+                                        <select id="productGenero" name="genero" required>
+                                            <option value="">Selecciona una categoría</option>
+                                            <option value="hombre">Hombre</option>
+                                            <option value="mujer">Mujer</option>
+                                            <option value="unisex">Unisex</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Olfactory Families Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Familias Olfativas</h3>
+                                <div class="form-group">
+                                    <div class="families-grid">
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Cítricos">
+                                            <span class="family-label">Cítricos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Florales">
+                                            <span class="family-label">Florales</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Orientales">
+                                            <span class="family-label">Orientales</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Amaderados">
+                                            <span class="family-label">Amaderados</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Frescos">
+                                            <span class="family-label">Frescos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Aromáticos">
+                                            <span class="family-label">Aromáticos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Gourmand">
+                                            <span class="family-label">Gourmand</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Especiados">
+                                            <span class="family-label">Especiados</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Las Casas de Perfumería -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Las Casas</h3>
+                                <div class="form-group">
+                                    <select id="productCasa" name="casa" class="form-select">
+                                        <option value="">Selecciona una casa</option>
+                                        <option value="Chanel">Chanel</option>
+                                        <option value="Christian Dior">Christian Dior</option>
+                                        <option value="Guerlain">Guerlain</option>
+                                        <option value="Bvlgari">Bvlgari</option>
+                                        <option value="Hugo Boss">Hugo Boss</option>
+                                        <option value="Gucci">Gucci</option>
+                                        <option value="Versace">Versace</option>
+                                        <option value="Carolina Herrera">Carolina Herrera</option>
+                                        <option value="Paco Rabanne">Paco Rabanne</option>
+                                        <option value="Giorgio Armani">Giorgio Armani</option>
+                                        <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+                                        <option value="Calvin Klein">Calvin Klein</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Image Upload Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Imagen del Producto</h3>
+                                <div class="form-group">
+                                    <div class="file-upload-area" id="imageUploadArea">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                        <p class="upload-text">Arrastra tu imagen aquí o <span>selecciona un archivo</span></p>
+                                        <input type="file" id="productImage" name="image" accept="image/*" hidden>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Improved preview sidebar with better styling -->
+                        <aside class="inventory-preview">
+                            <div class="preview-card">
+                                <div class="preview-image-wrapper">
+                                    <img src="https://placehold.co/300x400?text=Producto" alt="Vista previa del producto" id="addProductPreviewImage">
+                                </div>
+                                <div class="preview-info">
+                                    <h4 class="preview-title" id="previewProductName">Nombre del producto</h4>
+                                    <p class="preview-price" id="previewProductPrice">$0.00</p>
+                                    
+                                    <div class="preview-section">
+                                        <p class="preview-label">Categoría</p>
+                                        <p class="preview-value" id="previewCategory">No seleccionada</p>
+                                    </div>
+
+                                    <!-- Agregada sección de Las Casas en el preview -->
+                                    <div class="preview-section">
+                                        <p class="preview-label">Casa</p>
+                                        <p class="preview-value" id="previewCasa">No seleccionada</p>
+                                    </div>
+
+                                    <div class="preview-section">
+                                        <p class="preview-label">Familias seleccionadas</p>
+                                        <div class="chip-list" id="addProductPreviewFamilies">
+                                            <span class="chip chip--empty">Sin familias</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-submit">Crear Producto</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editProductModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Editar Producto</h2>
+                <button class="close-btn" id="closeEditProductModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm" enctype="multipart/form-data">
+                    <input type="hidden" id="editProductId">
+                    <div class="inventory-form-grid">
+                        <div class="inventory-form-fields">
+                            <!-- Product Name Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Información Básica</h3>
+                                <div class="form-group">
+                                    <label for="editProductName">Nombre del Producto</label>
+                                    <input type="text" id="editProductName" name="name" required>
+                                </div>
+                            </div>
+
+                            <!-- Description Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Descripción</h3>
+                                <div class="form-group">
+                                    <textarea id="editProductDescription" name="description" rows="4" required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Pricing & Category Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Detalles</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="editProductPrice">Precio</label>
+                                        <div class="input-with-currency">
+                                            <span class="currency-symbol">$</span>
+                                            <input type="number" id="editProductPrice" name="price" min="0" step="0.01" required>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="editProductGenero">Categoría</label>
+                                        <select id="editProductGenero" name="genero" required>
+                                            <option value="">Selecciona una categoría</option>
+                                            <option value="hombre">Hombre</option>
+                                            <option value="mujer">Mujer</option>
+                                            <option value="unisex">Unisex</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Olfactory Families Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Familias Olfativas</h3>
+                                <div class="form-group">
+                                    <div class="families-grid">
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Cítricos">
+                                            <span class="family-label">Cítricos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Florales">
+                                            <span class="family-label">Florales</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Orientales">
+                                            <span class="family-label">Orientales</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Amaderados">
+                                            <span class="family-label">Amaderados</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Frescos">
+                                            <span class="family-label">Frescos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Aromáticos">
+                                            <span class="family-label">Aromáticos</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Gourmand">
+                                            <span class="family-label">Gourmand</span>
+                                        </label>
+                                        <label class="family-checkbox">
+                                            <input type="checkbox" name="familias" value="Especiados">
+                                            <span class="family-label">Especiados</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Las Casas de Perfumería -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Las Casas</h3>
+                                <div class="form-group">
+                                    <select id="editProductCasa" name="casa" class="form-select">
+                                        <option value="">Selecciona una casa</option>
+                                        <option value="Chanel">Chanel</option>
+                                        <option value="Christian Dior">Christian Dior</option>
+                                        <option value="Guerlain">Guerlain</option>
+                                        <option value="Bvlgari">Bvlgari</option>
+                                        <option value="Hugo Boss">Hugo Boss</option>
+                                        <option value="Gucci">Gucci</option>
+                                        <option value="Versace">Versace</option>
+                                        <option value="Carolina Herrera">Carolina Herrera</option>
+                                        <option value="Paco Rabanne">Paco Rabanne</option>
+                                        <option value="Giorgio Armani">Giorgio Armani</option>
+                                        <option value="Yves Saint Laurent">Yves Saint Laurent</option>
+                                        <option value="Calvin Klein">Calvin Klein</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Image Upload Section -->
+                            <div class="form-section">
+                                <h3 class="form-section-title">Imagen del Producto</h3>
+                                <div class="form-group">
+                                    <div class="file-upload-area" id="editImageUploadArea">
+                                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="17 8 12 3 7 8"></polyline>
+                                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                                        </svg>
+                                        <p class="upload-text">Arrastra tu imagen aquí o <span>selecciona un archivo</span></p>
+                                        <input type="file" id="editProductImage" name="image" accept="image/*">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Improved preview sidebar with better styling -->
+                        <aside class="inventory-preview">
+                            <div class="preview-card">
+                                <div class="preview-image-wrapper">
+                                    <img src="https://placehold.co/300x400?text=Producto" alt="Vista previa del producto" id="editProductPreviewImage">
+                                </div>
+                                <div class="preview-info">
+                                    <h4 class="preview-title" id="editPreviewProductName">Nombre del producto</h4>
+                                    <p class="preview-price" id="editPreviewProductPrice">$0.00</p>
+                                    
+                                    <div class="preview-section">
+                                        <p class="preview-label">Categoría</p>
+                                        <p class="preview-value" id="editPreviewCategory">No seleccionada</p>
+                                    </div>
+
+                                    <!-- Agregada sección de Las Casas en el preview -->
+                                    <div class="preview-section">
+                                        <p class="preview-label">Casa</p>
+                                        <p class="preview-value" id="editPreviewCasa">No seleccionada</p>
+                                    </div>
+
+                                    <div class="preview-section">
+                                        <p class="preview-label">Familias seleccionadas</p>
+                                        <div class="chip-list" id="editProductPreviewFamilies">
+                                            <span class="chip chip--empty">Sin familias</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-submit">Guardar Cambios</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Discount Code Modal -->
+    <div class="modal" id="discountCodeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="discountCodeModalTitle">Nuevo Código de Descuento</h2>
+                <button class="close-btn" id="closeDiscountCodeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="discountCodeForm">
+                    <div class="form-group">
+                        <label for="discountCode">Código</label>
+                        <input type="text" id="discountCode" name="code" required placeholder="Ej: VERANO2025" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="discountPercentage">Porcentaje de Descuento</label>
+                        <div class="input-with-addon">
+                            <input type="number" id="discountPercentage" name="percentage" required min="1" max="100" placeholder="Ej: 25">
+                            <span class="input-addon">%</span>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="discountStartDate">Fecha de Inicio</label>
+                            <input type="datetime-local" id="discountStartDate" name="start_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="discountEndDate">Fecha de Fin</label>
+                            <input type="datetime-local" id="discountEndDate" name="end_date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-submit" id="discountCodeSubmitBtn">
+                        Crear Código
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>

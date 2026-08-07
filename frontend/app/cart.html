@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - Vanderbilt</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/cart.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html" style="color: inherit; text-decoration: none;">
+                        <span>Fragancias Vanderbilt</span>
+                    </a>
+                </div>
+                
+                <nav class="nav" id="nav">
+                    <a href="index.html#inicio" class="nav-link">Inicio</a>
+                    <a href="index.html#catalogo" class="nav-link">Catálogo</a>
+                    <a href="index.html#ofertas" class="nav-link">Ofertas</a>
+                    </a>
+                </nav>
+
+                <div class="header-actions">
+                    <a href="index.html" class="icon-btn" aria-label="Volver">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="cart-page">
+        <div class="container">
+            <div class="cart-header">
+                <h1>Carrito de Compras</h1>
+                <p class="cart-subtitle">Revisa tus productos antes de finalizar la compra</p>
+            </div>
+
+            <div class="cart-layout">
+                <div class="cart-items-section">
+                    <div class="cart-items-header">
+                        <h2>Productos (<span id="itemCount">0</span>)</h2>
+                    </div>
+                    <div id="cartItemsList" class="cart-items-list">
+                        <!-- Cart items will be loaded dynamically here -->
+                    </div>
+                </div>
+
+                <div class="cart-summary">
+                    <h2>Resumen del Pedido</h2>
+                    
+                    <div class="summary-row">
+                        <span>Subtotal (<span id="summaryItemCount">0</span> items)</span>
+                        <span id="subtotal">$0,00</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span id="shipping" class="free-shipping">GRATIS</span>
+                    </div>
+                    
+                    <div class="summary-row">
+                        <span>Impuestos estimados</span>
+                        <span id="tax">Se calculará más tarde</span>
+                    </div>
+                    
+                    <div class="promo-code">
+                        <input type="text" id="promoInput" placeholder="Código promocional">
+                        <button class="btn-apply" onclick="applyPromo()">Aplicar</button>
+                    </div>
+                    <p class="promo-status" id="promoStatus"></p>
+
+                    <div class="summary-row discount-row" id="discountRow" style="display: none;">
+                        <span>Descuento <span id="discountCodeLabel"></span></span>
+                        <span id="discountAmount">-$0,00</span>
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>Total Estimado</span>
+                        <span id="total">$0,00</span>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="termsCheckbox">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-label">
+                                Acepto los <a href="terms.html" target="_blank">Términos y Condiciones</a> y la <a href="privacy.html" target="_blank">Política de Privacidad</a>
+                            </span>
+                        </label>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="processCheckout()" id="checkoutBtn">
+                        Proceder al Pago
+                    </button>
+                    
+                    <a href="index.html#catalogo" class="continue-shopping">
+                        ← Continuar Comprando
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/script.js"></script>
+    <script>
+        const PROMO_STORAGE_KEY = 'appliedPromo';
+        let appliedPromo = loadStoredPromo();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+        });
+
+        function loadStoredPromo() {
+            try {
+                const stored = localStorage.getItem(PROMO_STORAGE_KEY);
+                if (!stored) return null;
+                const parsed = JSON.parse(stored);
+                if (!parsed || typeof parsed.code !== 'string') return null;
+                const percentage = Number(parsed.percentage);
+                if (!Number.isFinite(percentage) || percentage <= 0) return null;
+                return {
+                    code: parsed.code.toUpperCase(),
+                    percentage
+                };
+            } catch (error) {
+                console.warn('No se pudo leer el código promocional guardado:', error);
+                localStorage.removeItem(PROMO_STORAGE_KEY);
+                return null;
+            }
+        }
+
+        function saveAppliedPromo(promo) {
+            appliedPromo = promo;
+            localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(promo));
+        }
+
+        function clearAppliedPromo() {
+            appliedPromo = null;
+            localStorage.removeItem(PROMO_STORAGE_KEY);
+        }
+
+        function setPromoStatus(message = '', type = 'info') {
+            const statusEl = document.getElementById('promoStatus');
+            if (!statusEl) return;
+
+            statusEl.textContent = message;
+            statusEl.style.display = message ? 'block' : 'none';
+            statusEl.className = 'promo-status';
+            if (message) {
+                statusEl.classList.add(`promo-status--${type}`);
+            }
+        }
+
+        async function validatePromoCodeRequest(code) {
+            const endpoint = `${getApiBaseUrl()}/supervisor/discount_codes/validate`;
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ code })
+            });
+
+            if (!response.ok) {
+                let errorMessage = 'No pudimos validar el código promocional.';
+                try {
+                    const errorData = await response.json();
+                    if (errorData && errorData.message) {
+                        errorMessage = errorData.message;
+                    }
+                } catch (parseError) {
+                    // Ignorar errores de parseo
+                }
+                const error = new Error(errorMessage);
+                error.status = response.status;
+                throw error;
+            }
+
+            return response.json();
+        }
+
+        function renderCartPage() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsList = document.getElementById('cartItemsList');
+
+            if (cart.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="empty-cart">
+                        <div class="empty-cart-icon">
+                            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </div>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>Explora nuestro catálogo y agrega tus fragancias favoritas</p>
+                    </div>
+                `;
+                updateCartSummary();
+                return;
+            }
+
+            cartItemsList.innerHTML = cart.map((item, index) => `
+                <div class="cart-item" id="cart-item-${index}">
+                    <div class="cart-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                        ${item.promotion || item.onSale ? '<div class="cart-item-badge">En oferta!</div>' : ''}
+                    </div>
+                    <div class="cart-item-details">
+                        <div class="cart-item-category">${formatCategory(item.category)}</div>
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-description">${item.description || 'Sin descripción'}</div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">−</button>
+                                <div class="quantity-value">${item.quantity}</div>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-item-price-section">
+                        <div>
+                            <div class="cart-item-price">${formatPrice(item.price * item.quantity)}</div>
+                            <div class="cart-item-original-price">${formatPrice(item.price)} x ${item.quantity}</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCartPage(${item.id})">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                <line x1="10" y1="11" x2="10" y2="17"></line>
+                                <line x1="14" y1="11" x2="14" y2="17"></line>
+                            </svg>
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCartSummary();
+        }
+
+        function updateQuantity(productId, change) {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = cart.find(p => p.id === productId);
+
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCartPage(productId);
+                    return;
+                }
+                localStorage.setItem('cart', JSON.stringify(cart));
+                renderCartPage();
+            }
+        }
+
+        function removeFromCartPage(productId) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCartPage();
+            showToast('Producto eliminado del carrito');
+        }
+
+        function updateCartSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 0; // Envío gratis
+
+            const discountPercent = appliedPromo ? Math.max(0, Number(appliedPromo.percentage)) : 0;
+            const discountAmount = discountPercent > 0 ? subtotal * (discountPercent / 100) : 0;
+            const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+            const tax = discountedSubtotal * 0.12; // 12% de impuestos
+            const total = discountedSubtotal + shipping + tax;
+
+            document.getElementById('itemCount').textContent = itemCount;
+            document.getElementById('summaryItemCount').textContent = itemCount;
+            document.getElementById('subtotal').textContent = formatPrice(subtotal);
+            document.getElementById('tax').textContent = formatPrice(tax);
+            document.getElementById('total').textContent = formatPrice(total);
+
+            updateDiscountRow(discountAmount);
+            updatePromoStatusDisplay(discountAmount, itemCount);
+
+            if (document.getElementById('cartCount')) {
+                document.getElementById('cartCount').textContent = itemCount;
+            }
+        }
+
+        function updateDiscountRow(discountAmount) {
+            const discountRow = document.getElementById('discountRow');
+            const discountCodeLabel = document.getElementById('discountCodeLabel');
+            const discountAmountEl = document.getElementById('discountAmount');
+
+            if (!discountRow || !discountCodeLabel || !discountAmountEl) return;
+
+            if (appliedPromo && discountAmount > 0) {
+                discountRow.style.display = 'flex';
+                discountCodeLabel.textContent = `(${appliedPromo.code} -${appliedPromo.percentage}%)`;
+                const formatted = formatPrice(discountAmount);
+                discountAmountEl.textContent = formatted.startsWith('$') ? `-${formatted.slice(1)}` : `-${formatted}`;
+            } else {
+                discountRow.style.display = 'none';
+                discountCodeLabel.textContent = '';
+                discountAmountEl.textContent = '-$0,00';
+            }
+        }
+
+        function updatePromoStatusDisplay(discountAmount, itemCount) {
+            if (appliedPromo && discountAmount > 0) {
+                setPromoStatus(`Código aplicado: ${appliedPromo.code} (-${appliedPromo.percentage}% de descuento)`, 'success');
+            } else if (appliedPromo && itemCount === 0) {
+                setPromoStatus('Agrega productos al carrito para aprovechar tu código promocional.', 'info');
+            } else if (appliedPromo) {
+                setPromoStatus(`El código ${appliedPromo.code} se aplicará cuando haya productos en el carrito.`, 'info');
+            } else {
+                setPromoStatus('Ingresa un código promocional si tienes uno.', 'info');
+            }
+        }
+
+        function processCheckout() {
+            const termsCheckbox = document.getElementById('termsCheckbox');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            if (cart.length === 0) {
+                showToast('Tu carrito está vacío', 'error');
+                return;
+            }
+
+            if (!termsCheckbox.checked) {
+                showToast('Debes aceptar los términos y condiciones', 'error');
+                return;
+            }
+
+            showToast('¡Pasando a pago!');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        async function applyPromo() {
+            const promoInput = document.getElementById('promoInput');
+            const promoCode = promoInput.value.trim();
+
+            if (!promoCode) {
+                showToast('Ingresa un código promocional', 'error');
+                setPromoStatus('Ingresa un código promocional válido.', 'error');
+                promoInput.focus();
+                return;
+            }
+
+            const normalizedCode = promoCode.toUpperCase();
+
+            if (appliedPromo && appliedPromo.code === normalizedCode) {
+                showToast(`El código ${normalizedCode} ya está aplicado`, 'success');
+                updateCartSummary();
+                return;
+            }
+
+            try {
+                setPromoStatus('Validando código...', 'info');
+                const data = await validatePromoCodeRequest(normalizedCode);
+                const percentage = Number(data.percentage);
+
+                if (!Number.isFinite(percentage) || percentage <= 0) {
+                    throw new Error('El porcentaje de descuento recibido no es válido.');
+                }
+
+                const promoDetails = {
+                    code: (data.code || normalizedCode).toUpperCase(),
+                    percentage: Math.min(100, Math.max(1, Math.round(percentage)))
+                };
+
+                saveAppliedPromo(promoDetails);
+                updateCartSummary();
+                showToast(`Código ${promoDetails.code} aplicado`, 'success');
+                promoInput.value = '';
+            } catch (error) {
+                clearAppliedPromo();
+                updateCartSummary();
+                const message = error.message || 'No pudimos validar el código promocional.';
+                showToast(message, 'error');
+                setPromoStatus(message, 'error');
+                promoInput.focus();
+            }
+        }
+    </script>
+</body>
+</html>

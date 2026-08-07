@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Supervisor - Gestión de Inventario</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="supervisor-dashboard">
+    <header class="dashboard-header supervisor-header">
+        <div class="header-title">
+            <h1>Panel del Supervisor</h1>
+            <p>Gestiona el catálogo de productos en tiempo real</p>
+        </div>
+        <div class="header-actions">
+            <a href="index.html" class="icon-btn" title="Volver a la tienda">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+            </a>
+            <button class="icon-btn" id="logoutBtn" title="Cerrar sesión">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+            <button class="btn btn-primary" id="addProductBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Nuevo Producto
+            </button>
+        </div>
+    </header>
+
+    <main class="supervisor-content">
+        <section id="inventory-section" class="content-section active">
+            <div class="section-header">
+                <div>
+                    <h2>Gestión de Inventario</h2>
+                    <p>Administra los productos disponibles en la tienda</p>
+                </div>
+            </div>
+
+            <div class="filters-bar inventory-filters">
+                <div class="filter-group filter-group--search">
+                    <input type="search" class="search-input" placeholder="Buscar productos..." id="productSearch">
+                </div>
+                <div class="filter-group">
+                    <select id="productCategoryFilter" class="sort-select">
+                        <option value="">Todas las categorías</option>
+                        <option value="men">Hombre</option>
+                        <option value="women">Mujer</option>
+                        <option value="unisex">Unisex</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="orders-table-container">
+                <table class="data-table" id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Familias</th>
+                            <th>Precio</th>
+                            <th>Actualizado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <!-- Productos -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modales de productos -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Nuevo Producto</h2>
+                <button class="close-btn" id="closeAddProductModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addProductForm" enctype="multipart/form-data">
+                    <div class="inventory-form-grid">
+                        <div class="inventory-form-fields">
+                            <div class="form-group">
+                                <label for="productName">Nombre</label>
+                                <input type="text" id="productName" name="name" placeholder="Ej. Essence Floral" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productDescription">Descripción</label>
+                                <textarea id="productDescription" name="description" rows="3" placeholder="Describe las notas principales" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productPrice">Precio</label>
+                                    <input type="number" id="productPrice" name="price" min="0" step="0.01" placeholder="0.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productGenero">Categoría</label>
+                                    <select id="productGenero" name="genero" required>
+                                        <option value="hombre">Hombre</option>
+                                        <option value="mujer">Mujer</option>
+                                        <option value="unisex" selected>Unisex</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="productFamilias">Familias olfativas</label>
+                                <select id="productFamilias" name="familias" multiple size="6" required>
+                                    <option value="Cítricos">Cítricos</option>
+                                    <option value="Florales">Florales</option>
+                                    <option value="Orientales">Orientales</option>
+                                    <option value="Amaderados">Amaderados</option>
+                                    <option value="Frescos">Frescos</option>
+                                    <option value="Aromáticos">Aromáticos</option>
+                                    <option value="Gourmand">Gourmand</option>
+                                    <option value="Especiados">Especiados</option>
+                                </select>
+                                <small class="form-hint">Selecciona una o varias familias manteniendo presionada la tecla Ctrl/Cmd.</small>
+                            </div>
+                            <div class="form-group">
+                                <label for="productImage">Imagen</label>
+                                <input type="file" id="productImage" name="image" accept="image/*" required>
+                                <small class="form-hint">Usa imágenes verticales, con buena iluminación y sin fondo distractor.</small>
+                            </div>
+                        </div>
+                        <aside class="inventory-preview" id="addProductPreview">
+                            <div class="preview-image-wrapper">
+                                <img src="https://placehold.co/400x500?text=Producto" alt="Vista previa producto" id="addProductPreviewImage">
+                            </div>
+                            <div class="preview-meta">
+                                <h4>Familias seleccionadas</h4>
+                                <div class="chip-list" id="addProductPreviewFamilies">
+                                    <span class="chip chip--empty">Sin familias seleccionadas</span>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Crear Producto</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="editProductModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Editar Producto</h2>
+                <button class="close-btn" id="closeEditProductModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProductForm" enctype="multipart/form-data">
+                    <input type="hidden" id="editProductId">
+                    <div class="inventory-form-grid">
+                        <div class="inventory-form-fields">
+                            <div class="form-group">
+                                <label for="editProductName">Nombre</label>
+                                <input type="text" id="editProductName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="editProductDescription">Descripción</label>
+                                <textarea id="editProductDescription" name="description" rows="3" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editProductPrice">Precio</label>
+                                    <input type="number" id="editProductPrice" name="price" min="0" step="0.01" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProductGenero">Categoría</label>
+                                    <select id="editProductGenero" name="genero" required>
+                                        <option value="hombre">Hombre</option>
+                                        <option value="mujer">Mujer</option>
+                                        <option value="unisex">Unisex</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="editProductFamilias">Familias</label>
+                                <select id="editProductFamilias" name="familias" multiple size="6" required>
+                                    <option value="Cítricos">Cítricos</option>
+                                    <option value="Florales">Florales</option>
+                                    <option value="Orientales">Orientales</option>
+                                    <option value="Amaderados">Amaderados</option>
+                                    <option value="Frescos">Frescos</option>
+                                    <option value="Aromáticos">Aromáticos</option>
+                                    <option value="Gourmand">Gourmand</option>
+                                    <option value="Especiados">Especiados</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="editProductImage">Imagen (opcional)</label>
+                                <input type="file" id="editProductImage" name="image" accept="image/*">
+                                <small class="form-hint">Si no seleccionas una nueva imagen, se mantendrá la actual.</small>
+                            </div>
+                        </div>
+                        <aside class="inventory-preview" id="editProductPreview">
+                            <div class="preview-image-wrapper">
+                                <img src="https://placehold.co/400x500?text=Producto" alt="Vista previa producto" id="editProductPreviewImage">
+                            </div>
+                            <div class="preview-meta">
+                                <h4>Familias seleccionadas</h4>
+                                <div class="chip-list" id="editProductPreviewFamilies">
+                                    <span class="chip chip--empty">Sin familias seleccionadas</span>
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Guardar Cambios</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../js/dashboard_supervisor.js"></script>
+</body>
+</html>

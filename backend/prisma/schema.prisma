@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         BigInt     @id @default(autoincrement())
+  created_at DateTime   @default(now()) @db.Timestamptz
+  email      String     @unique
+  name       String
+  password   String
+  role       String
+
+  // Relaciones
+  sales_as_client Sale[]   @relation("ClientSales")
+  sales_as_seller Sale[]   @relation("SellerSales")
+
+  @@map("users")
+}
+model Product {
+  id                     Int        @id @default(autoincrement())
+  name                   String
+  description            String?
+  image_url              String?
+  created_at             DateTime   @default(now()) @db.Timestamp(6)
+  price                  BigInt
+  familias               String[]   @db.Text
+  genero                 String?
+  is_promotion            Boolean    @default(false)
+  price_promotion         BigInt?
+  percentage_promotion    Int?
+
+  description_promotion  String?
+  start_date             DateTime?  @db.Timestamptz
+  end_date               DateTime?  @db.Timestamptz
+  status                 String?
+  
+  details                ProductDetail[]
+
+  @@map("products")
+}
+
+
+model Sale {
+  id          BigInt          @id @default(autoincrement())
+  created_at  DateTime        @default(now()) @db.Timestamptz
+  id_client   BigInt
+  id_seller   BigInt
+  date_sale   DateTime?       @db.Timestamp(6)
+  status      String
+
+  // Relaciones
+  client      User            @relation("ClientSales", fields: [id_client], references: [id])
+  seller      User            @relation("SellerSales", fields: [id_seller], references: [id])
+  details     ProductDetail[]
+
+  @@map("sales")
+}
+
+model ProductDetail {
+  id          BigInt     @id @default(autoincrement())
+  created_at  DateTime   @default(now()) @db.Timestamptz
+  id_product  Int
+  quantity    BigInt
+  price_und   BigInt
+  price_total BigInt
+  id_sale     BigInt
+
+  // Relaciones
+  product     Product    @relation(fields: [id_product], references: [id])
+  sale        Sale       @relation(fields: [id_sale], references: [id])
+
+  @@map("products_details")
+}
+
+model DiscountCode {
+  id          BigInt    @id @default(autoincrement())
+  created_at  DateTime  @default(now()) @db.Timestamptz
+  code        String
+  percentage  Int
+  start_date  DateTime? @db.Timestamptz
+  end_date    DateTime? @db.Timestamptz
+  is_active   Boolean   @default(false)
+
+  @@map("discount_codes")
+}
